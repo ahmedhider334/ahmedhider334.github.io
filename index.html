@@ -3,32 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاضرات اليوم</title>
 <style>
-  body { font-family: sans-serif; text-align: center; background: #0f172a; color: white; padding: 20px; }
-  .card { background: #334155; margin: 10px; padding: 14px; border-radius: 12px; }
-  .time { color: #fbbf24; }
+body{font-family:sans-serif;text-align:center;color:#fff;margin:0;padding:20px;min-height:100vh;box-sizing:border-box;background:linear-gradient(-45deg,#0f172a,#312e81,#0e7490,#0f172a);background-size:400% 400%;animation:bg 10s infinite}
+@keyframes bg{50%{background-position:100% 100%}}
+#intro{position:fixed;top:0;left:0;right:0;bottom:0;background:#0f172a;display:flex;flex-direction:column;justify-content:center;align-items:center;animation:hide .6s 2s forwards}
+#intro span{font-size:90px;animation:spin 1.5s ease-out}
+@keyframes spin{from{transform:scale(0) rotate(-360deg)}}
+@keyframes hide{to{opacity:0;visibility:hidden}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+.card{background:rgba(255,255,255,.15);margin:12px;padding:16px;border-radius:14px;animation:up .7s both}
+.time{color:#fbbf24;direction:ltr}
 </style>
 </head>
 <body>
-  <h1>📚 محاضرات اليوم</h1>
-  <p>تقانة المعلومات - الدفعة 11</p>
-  <h2 id="day"></h2>
-  <div id="list"></div>
-  <script>
-    const days = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-    const t1 = "8:00 - 10:00", t2 = "10:30 - 12:30", t3 = "1:00 - 3:00";
-    const table = {
-      0: [[t1,"الرياضيات"], [t2,"اللغة الإنجليزية"], [t3,"مفاهيم البرمجة"]],
-      1: [[t2,"القومية"], [t3,"مقدمة في الحاسوب"]],
-      3: [[t1,"مهارات الاتصال (أونلاين)"]],
-      4: [[t1,"تطبيقات الحاسوب"], [t2,"الاقتصاد (أونلاين)"], [t3,"عملي مفاهيم البرمجة"]]
-    };
-    const today = new Date().getDay();
-    const classes = table[today] || [];
-    document.getElementById("day").textContent = days[today];
-    document.getElementById("list").innerHTML = classes.length
-      ? classes.map(c => `<div class="card"><div class="time">${c[0]}</div>${c[1]}</div>`).join("")
-      : '<div class="card">ما في محاضرات 🎉</div>';
-  </script>
+<div id="intro"><span>🎓</span><h1>أهلاً بالدفعة 11</h1></div>
+<h1>📚 محاضرات اليوم</h1>
+<h2 id="day"></h2>
+<div id="list"></div>
+<script>
+var days = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+var t1 = "8:00 - 10:00", t2 = "10:30 - 12:30", t3 = "1:00 - 3:00";
+var table = {
+  0: [[t1,"الرياضيات"], [t2,"اللغة الإنجليزية"], [t3,"مفاهيم البرمجة"]],
+  1: [[t2,"القومية"], [t3,"مقدمة في الحاسوب"]],
+  3: [[t1,"مهارات الاتصال (أونلاين)"]],
+  4: [[t1,"تطبيقات الحاسوب"], [t2,"الاقتصاد (أونلاين)"], [t3,"عملي مفاهيم البرمجة"]]
+};
+var today = new Date().getDay();
+var classes = table[today] || [["🎉","ما في محاضرات"]];
+document.getElementById("day").textContent = days[today];
+var html = "";
+for (var i = 0; i < classes.length; i++) {
+  html += '<div class="card" style="animation-delay:' + (2.2 + i * 0.4) + 's">' +
+          '<div class="time">' + classes[i][0] + '</div>' + classes[i][1] + '</div>';
+}
+document.getElementById("list").innerHTML = html;
+</script>
 </body>
 </html>
