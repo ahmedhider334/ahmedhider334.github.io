@@ -7,7 +7,7 @@
 <style>
 body{font-family:sans-serif;text-align:center;color:#fff;margin:0;padding:20px;min-height:100vh;box-sizing:border-box;background:linear-gradient(-45deg,#0f172a,#312e81,#0e7490,#0f172a);background-size:400% 400%;animation:bg 10s infinite}
 @keyframes bg{50%{background-position:100% 100%}}
-#intro{position:fixed;top:0;left:0;right:0;bottom:0;background:#0f172a;display:flex;flex-direction:column;justify-content:center;align-items:center;animation:hide .6s 2s forwards}
+#intro{z-index:10;position:fixed;top:0;left:0;right:0;bottom:0;background:#0f172a;display:flex;flex-direction:column;justify-content:center;align-items:center;animation:hide .6s 2s forwards}
 #intro span{font-size:90px;animation:spin 1.5s ease-out}
 @keyframes spin{from{transform:scale(0) rotate(-360deg)}}
 @keyframes hide{to{opacity:0;visibility:hidden}}
